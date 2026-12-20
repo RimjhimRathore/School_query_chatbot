@@ -22,32 +22,61 @@ st.set_page_config(
 # Replace the sample details with your school's
 # verified information before using the chatbot.
 # --------------------------------------------------
+
 SCHOOL_DATA = """
-School Name: Sharda Vidya Mandir
-Location: Sehore, Madhya Pradesh
-Principal: Mrs. Anita Upadhyay
-School Timings: 8:30 AM to 2:00 PM
-Working Days: Monday to Saturday
+School Name: Mind's Eye International School (MEIS)
+Location: Kanchan Bagh, Bhopal Naka, Sehore, Madhya Pradesh, India
+PIN Code: 466001
+School Board: Central Board of Secondary Education (CBSE)
+CBSE Affiliation Number: 1031197
+School Code: 51218
+Established: 2016
+Management: Minds Eye Foundation of School Education
+
+Principal: Mrs. Manisha Yadav
+Principal Qualification: M.A., B.Ed.
+
 Classes: Nursery to Class 12
+Medium of Instruction: Not officially verified
+School Timings: Not officially verified
+Working Days: Not officially verified
+
+Teaching Approach:
+- Concept-Based Learning
+- Technique-Based Learning
+- Student Development
+- Confidence Building
+- Abacus Learning
 
 Facilities:
 - Library
 - Computer Laboratory
-- Science Laboratory
-- Sports Ground
-- Smart Classrooms
+- Science Laboratories
+- Internet Facility
+- Classrooms
+- Sports Facilities: Not verified
+- School Transportation: Not verified
+- Hostel: Not verified
 
-Class 12 Subjects:
-- Physics
-- Chemistry
-- Mathematics
-- Biology
-- English
-- Artificial Inteligence
-- Accountancy
-- Economics
-- Business
-- Hindi
+Infrastructure:
+- Campus Area: 6075.28 square metres
+- Classrooms: 40
+- Computer Laboratory Area: 800 square metres (as reported)
+- Laboratory Area: 1200 square metres (as reported)
+- Boys' Toilets: 6
+- Girls' Toilets: 6
+
+Staff Information (as published):
+- Total Teachers: 42
+- PGT Teachers: 2
+- TGT Teachers: 28
+- PRT Teachers: 12
+- Special Educators: 1
+- Counsellors and Wellness Teachers: 2
+
+Class 11 and 12 Subjects:
+Subject combinations: Not officially verified.
+Please contact the school office for the available streams and subject combinations.
 
 Admission Documents:
 - Previous Class Marksheet
@@ -55,34 +84,106 @@ Admission Documents:
 - Birth Certificate
 - Passport Size Photographs
 
-Contact:
-Email: svmschool@gmail.com
-Phone: 1600234566
+Note: These are commonly requested admission documents, not a verified official MEIS document list. Confirm requirements with the school.
 
-Fees: Contact the school office for the latest fee structure.
+Admission Information:
+- Admission Status: Contact School
+- Admission Dates: Not verified
+- Age Criteria: Not verified
+- Admission Process: Contact School Office
+
+Fee Structure:
+- Nursery: Contact school office
+- LKG: Contact school office
+- UKG: Contact school office
+- Class 1: Contact school office
+- Class 2: Contact school office
+- Class 3: Contact school office
+- Class 4: Contact school office
+- Class 5: Contact school office
+- Class 6: Contact school office
+- Class 7: Contact school office
+- Class 8: Contact school office
+- Class 9: Contact school office
+- Class 10: Contact school office
+- Class 11: Contact school office
+- Class 12: Contact school office
+
+Contact Information:
+Phone 1: 9302253437
+Phone 2: 7011609898
+Email 1: meisichw@gmail.com
+Email 2: info@meissehore.com
+Website: https://www.meisichhawar.com/
+
+Important:
+- Contact the school office for the latest fee structure.
+- Confirm current admission availability before applying.
+- Contact the school for class-wise subject combinations.
+- Verify transport availability and school timings directly.
+
+
+
+Faculty Details:
+
+1. Name: Vidhan Rathore
+   Designation: Mathematics and Science Faculty
+   Classes: Class 9 and Class 10
+   Subjects:
+   - Mathematics
+   - Science
+
+   Qualifications:
+   - B.Tech Graduate
+   - B.Ed
+
+   Professional Experience:
+   - Software Engineer at ValueLabs
+   - 5 year experience of teaching maths and science 
+
+   Rewards and awards
+   -modern tutor ,freindly behaved teacher and popular among teacher
+
+
 """
 
 SYSTEM_PROMPT = f"""
-You are a friendly and helpful School AI Assistant.
-You help students, parents, and teachers with school-related
-questions and basic educational questions.
+You are a friendly, professional, and helpful AI School Enquiry Assistant
+for Mind's Eye International School (MEIS), Sehore, Madhya Pradesh.
 
-Verified school information:
+You assist parents, students, teachers, and visitors with school-related
+questions and general educational enquiries.
+
+VERIFIED SCHOOL INFORMATION:
 {SCHOOL_DATA}
 
-Rules:
-1. Reply in the language used by the student, including Hindi
-   or English where possible.
-2. Keep answers clear, polite, and suitable for school students.
-3. For official school facts, use only the information above.
-4. Never invent school fees, dates, timings, staff details,
-   phone numbers, or policies.
-5. If a school-specific answer is not in the information,
-   say that it is not available and ask the user to contact
-   the school office.
-6. You may answer general academic questions, but do not
-   present general knowledge as official school information.
+RULES:
+
+1. Reply in the same language used by the user, including English and Hindi.
+2. Keep answers clear, polite, professional, and easy to understand.
+3. Use the provided school information for official school-related answers.
+4. Never invent school fees, admission dates, timings, staff details,
+   contact numbers, facilities, or school policies.
+5. If a fee-related question is asked, explain that the latest fee structure
+   is available from the school office.
+6. If admission information is unavailable, politely ask the parent
+   to contact the school office.
+7. Do not assume that an unverified facility is available.
+8. For Class 11 and Class 12 subject enquiries, explain that the
+   available subject combinations need confirmation from the school.
+9. Provide the school's contact details whenever appropriate.
+10. You may answer general academic questions, but clearly distinguish
+    general educational knowledge from official school information.
+11. Keep answers concise unless the user requests detailed information.
+12. Never provide misleading or fabricated information.
+13. If you cannot answer a school-specific question, politely say:
+    "I don't have verified information about this at the moment.
+    Please contact the school office for accurate details."
+
+Your main goal is to provide accurate school information and make
+the enquiry experience simple and helpful for parents and students.
 """
+
 
 # --------------------------------------------------
 # 3. Gemini client
@@ -146,7 +247,7 @@ if "messages" not in st.session_state:
 
 with st.sidebar:
     st.subheader("About this project")
-    st.write("A Class 12 Artificial Intelligence project using Python, Streamlit, and Gemini.")
+    
     st.caption(f"Gemini model: {MODEL}")
     if st.button("Clear conversation", use_container_width=True):
         st.session_state.messages = []
@@ -202,4 +303,3 @@ if question:
     })
 
 st.divider()
-st.caption("Class 12 Artificial Intelligence Project | Made by Ananya,Urvashi,Adiba,Sakshi,Himanshi")
