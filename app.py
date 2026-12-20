@@ -303,3 +303,4 @@ if question:
     })
 
 st.divider()
+st.write("Created by Vidhan Rathore and Rimjhim Rathore")
