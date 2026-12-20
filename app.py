@@ -126,12 +126,12 @@ def generate_response(question: str, history: list[dict]) -> str:
 # --------------------------------------------------
 # 4. User interface
 # --------------------------------------------------
-st.title("🏫 Sharda School AI Assistant")
+st.title("🏫 MIES AI Assistant")
 st.write(
     "Welcome! Ask me about school timings, admissions, "
     "facilities, subjects, or general academic topics."
 )
-st.caption("Powered by Google Gemini Generative AI")
+
 
 if not API_KEY:
     st.error(
